@@ -1,50 +1,62 @@
 # The proposal
-<!--
-How are you going to solve the problem? Include the concrete actions you
-will take and an estimated timeline. What are likely failure modes and
-how will you recover from them?
-
-This is where the proposal should be outlined.
--->
 
 ## Overview
-<!--
-At a high-level address what your proposal is and how it will address
-the problem identified. Highlight any benefits to the R Community that
-follow from solving the problem. This should be your most compelling
-section.
+This proposal is to develop **pkgassistR**, a reusable R framework for building natural-language assistants for statistical R packages. A package maintainer should be able to point the framework at a package, build an index from its documentation and examples, connect a local or API-based model, and deploy a Shiny app that answers user questions with citations and visible retrieved context.
 
-Include concrete actions you will take and estimated timeline.
--->
+The project will use the existing `MAMS` assistant prototype as the first full demonstrator. `MAMS` is a useful reference case because it has specialised statistical terminology and real clinical-trials relevance. However, the funded work will generalise beyond `MAMS`. The final package should support other CRAN, GitHub, or local R packages with a documented workflow, and the design will be checked against `survivalMPL` and `onlineFDR` as additional package examples.
 
 ## Detail
-<!--
-Go into more detail about the specifics of the project and how it delivers
-against the problem.
+The main focus of the work will be to turn the current prototype into package-level infrastructure with stable data structures and tested functions. In practical terms, the framework will include:
 
-Depending on project type the detail section should include:
--->
+- Corpus ingestion from R package sources, including Rd files, vignettes, README files, examples, and selected source-code metadata.
+- Chunking and provenance tracking so each retrieved passage records source file, topic, function name, package version, chunk ID, and retrieval score.
+- Index building using local embeddings initially, with an interface that can support alternative embedding providers.
+- Retrieval logic that prioritises package documentation and examples over raw source code for user-facing explanations.
+- Prompt construction that requires the model to answer from retrieved context, cite sources inline, provide uncertainty language when evidence is weak, and separate draft code examples from prose explanation.
+- Provider-neutral LLM interfaces supporting local Ollama models and at least one API-based provider through explicit user configuration.
+- Shiny modules for question input, answer display, citations, retrieved context, runtime status, and diagnostics.
+- Tests for corpus extraction, retrieval ranking, prompt assembly, citation parsing, and low-evidence behaviour.
+- Documentation showing package maintainers how to build and customise an assistant for their own package.
 
 ### Minimum Viable Product
 
-<!--
-What is the smallest thing you can build that delivers value to your users?
--->
+The minimum viable product will be a working R package and Shiny reference app that can:
+
+1. Build a local corpus from a specified R package.
+2. Create an index from package documentation and examples.
+3. Accept a natural-language question in a Shiny interface.
+4. Retrieve relevant package-specific evidence.
+5. Generate an answer using a configured LLM.
+6. Display inline citations and a separate evidence panel.
+7. Warn users when the retrieved evidence is weak.
+8. Demonstrate the full workflow using the `MAMS` package, and document how the same framework can be applied to `survivalMPL`, `onlineFDR`, or other packages.
 
 ### Architecture
 
-<!--
-What does the high-level architecture look like?
--->
+The proposed architecture has five layers.
+
+First, a package ingestion layer will read package documentation, vignettes, README files, examples, and selected source metadata. It will normalise these into a corpus table with stable identifiers and provenance.
+
+Second, an indexing and retrieval layer will create embeddings, store an R-native index suitable for package-sized corpora, and rank retrieved chunks using a combination of semantic similarity, lexical overlap, and documentation-first weighting.
+
+Third, an LLM provider layer will handle chat and embedding calls. Local Ollama support will be included for privacy-sensitive and offline workflows. API-based support will be configurable and optional.
+
+Fourth, a prompting and answer layer will assemble retrieved context, require citations, parse model output into answer/code/function sections, and apply low-evidence guards.
+
+Fifth, a Shiny interface layer will provide reusable modules for package assistants, including status checks, question input, answer output, citations, retrieved context, and debugging views.
 
 ### Assumptions
 
-<!--
-What assumptions are you making that, if proven false, would invalidate the project?
--->
+The assistant will be advisory and educational. It will not provide autonomous clinical decision support, replace statistical consultation, or guarantee correctness of generated code. Generated examples will be clearly presented as drafts that require review.
+
+The assistant will not create knowledge that is absent from the package materials. Its usefulness for a particular package will depend on the quality and coverage of the documentation, examples, vignettes, tutorials, websites, and other materials provided to the retrieval layer. This is a "better in, better out" workflow, not a replacement for good documentation.
+
+The first implementation will focus on package-sized corpora rather than very large document collections. This keeps the scope appropriate for an ISC grant and allows the system to run on a single machine. Future work may add support for external vector databases or larger institutional documentation collections.
+
+Many package maintainers and users will prefer local-first workflows, especially where clinical or sensitive data may be involved. For that reason, local model support is a core feature rather than an optional extra.
 
 ### External dependencies
 
-<!--
-What external dependencies does the project have (e.g. libraries, services, other projects, etc.)?
--->
+The framework will build on existing R ecosystem tools where appropriate, including Shiny, bslib, testthat, httr2, jsonlite, dplyr, purrr, stringr, tibble, readr, fs, and related packages. Local LLM workflows will use Ollama through R client tooling (eg. ollamar). API-based LLM support will be optional and configured by users.
+
+No grant funding is requested for cloud compute, hosted LLM usage, or hardware purchases.

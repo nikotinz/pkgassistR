@@ -5,20 +5,17 @@ bibliography: references.bib
 # The Problem
 
 ```{=html}
-<!--
-Outlining the issue / weak point / problem to be solved by this
-proposal. This should be a compelling section that sets the reader up
-for the next section - the proposed solution!
+R has a strong ecosystem of statistical packages, including packages that support clinical trials, epidemiology, public health, causal inference, missing data, meta-analysis, Bayesian modelling, adaptive designs, and many other applied domains. Many of these packages implement well-established statistical methods. However, their use in practice can still be challenging for users who are not statisticians or experienced R programmers.
 
-It is important to cover:
+A clinician may ask, "How do I set up a two-stage design with several treatment arms?" while the package documentation may describe parameters such as `K`, `J`, stopping boundaries, allocation ratios, and design-specific assumptions. Both sides are reasonable: the clinician is asking in clinical language, and the package is documenting a statistical method precisely. The difficulty is the translation between the two.
 
- - [ ] What the problem is
- - [ ] Who it affects
- - [ ] Why is it a problem
- - [ ] What will solving the problem enable (why should it be solved)
- - [ ] Brief summary of existing work and previous attempts (e.g., relevant R packages)
- - [ ] If proposing changes to R itself: letter of support from R Core member
--->
+This translation problem is one of the main onboarding barriers for specialised statistical packages. Even when the documentation is technically complete, users may struggle to identify the right function, understand which arguments are required, find an example close to their own problem, and judge whether that example is appropriate.
+
+Generic LLM tools appear to offer a solution, but they introduce serious risks. They can hallucinate functions, arguments, defaults, citations, and methodological claims. For statistical and biomedical software, this is a real problem because a fluent but unsupported answer can mislead users.
+
+This project addresses that gap by creating infrastructure for package-specific natural-language help with answers that cite retrieved package materials. In practice, this means that the assistant will retrieve relevant package documentation, vignettes, examples, and selected source-code metadata before generating an answer. It will show the retrieved evidence, cite the sources used, and explicitly signal when the evidence is weak or incomplete.
+
+The quality of the result will depend on the quality of the underlying package materials. A package with clear help pages, examples, vignettes, tutorials, and a website will provide a better basis for retrieval and answer generation than a package with limited documentation. This is not a limitation to hide; it is an important part of the design. The framework should help users find the relevant material, and it should also help maintainers see where their documentation is strong or where more examples are needed.
+
+Although the first prototype is based on `MAMS` package, the problem is much broader than one package. Many R package maintainers want their tools to be useful for applied researchers, but maintaining tutorials, examples, workshops, and support responses takes time. A reusable framework would help maintainers build transparent, package-specific assistants without each project inventing its own RAG pipeline, Shiny interface, and LLM integration.
 ```
-
-An example in-text citation [@wickham2016].

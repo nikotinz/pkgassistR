@@ -1,60 +1,44 @@
 # Project plan
 
 ## Start-up phase
-<!--
-Covering the planning phase, this section should provide a relatively
-detailed plan of how work will start on the project. This section is
-important because projects need to get up and running quickly.
+During the first phase, I will review the existing MAMS prototype and refactor it into a package-oriented design. The main outputs will be a public repository structure, package skeleton, design notes, stable corpus/index object definitions, and an initial issue tracker with milestones.
 
+This phase will also build on related scaffolding work planned for summer 2026 through the NIHR Undergraduate Internship Programme. The intern project will provide an early opportunity to test the basic workflow, identify implementation issues, and prepare components that can be generalised during the R Consortium-funded work.
 
- - [ ] Setting up collaboration platform inc. code for contributors etc.
- - [ ] License decisions
- - [ ] Reporting framework
--->
+I will seek early feedback from R package maintainers, biostatisticians, and potential clinical users. This will help ensure that the framework supports realistic package-maintainer workflows rather than only the original MAMS use case.
 
 
 ## Technical delivery
-<!--
-Covering the actual delivery of the project this section should
-provide at least a high-level description of the implementation.
+The technical delivery will proceed through five milestones.
 
-Including target dates is really important as you need to be committed
-and the ISC need to have a means of tracking delivery
--->
+**Milestone 1: Framework extraction and corpus API.** Refactor the prototype into package-level functions, define corpus and index structures, and implement ingestion for Rd files, vignettes, README files, examples, and selected source metadata.
+
+**Milestone 2: Retrieval, citations, and guardrails.** Implement retrieval scoring, documentation-first weighting, citation tracking, answer parsing, and low-evidence warnings. Add deterministic tests for retrieval and citation behaviour.
+
+**Milestone 3: LLM provider interface.** Add provider-neutral chat and embedding interfaces. Support local Ollama models and at least one explicitly configured API-based provider.
+
+**Milestone 4: Shiny modules and MAMS reference assistant.** Build reusable Shiny modules and rebuild the MAMS assistant using the framework. Include runtime status checks and retrieved-context inspection.
+
+**Milestone 5: Documentation, evaluation, and release.** Write vignettes, maintainer guidance, example workflows, and an evaluation report based on clinician-style questions reviewed by domain experts.
 
 ## Other aspects
 
-<!--
-How will you ensure that your work is available to the widest number
-of people? Please specify the open-source or creative commons license(s)
-you will use, how you will host your code so that others can contribute,
-and how you will publicize your work. We encourage you to plan content
-to be shared quarterly on the R Consortium blog.
+The project will be developed openly. Issues and discussions will be used to gather feedback. Documentation will emphasise responsible use, including citations, uncertainty, privacy, and the need for expert review of statistical outputs.
 
- - [ ] Announcement post
- - [ ] Delivery blog post
- - [ ] Social media
- - [ ] UseR!
- - [ ] ISC meetings
--->
+This work focuses on a full biostatistical reference implementation for `MAMS`, but the same framework could support other specialised R domains where users need help navigating complex package documentation. The documentation will also discuss how maintainers can improve the quality of assistant outputs by improving the quality and structure of their package materials.
+
+The project outputs can also be promoted through the MRC Biostatistics Unit communication channels. The Unit is supportive of promoting software and methodological work developed by its staff, including through social media and website news items. I also plan to write a blog post, or a short series of posts, covering different stages of the project development, including the motivation, the first `MAMS` implementation, lessons from applying the framework to other packages, and practical guidance for package maintainers.
 
 ## Budget & funding plan
 
-<!--
-Note that the maximum grant is $20k USD. The proposal should be in USD.
+Funding requested: **US $12,000**
 
-Outline the milestones for development and how much funding will be
-required for each stage (as payments will be tied to project milestone
-completion). This also helps the ISC in the event of partial funding. 
-Each milestone should specify the work to be done and the
-expected outcomes, providing enough detail for the ISC to understand
-the scope of the project work and assess the likelihood of success.
+The budget will primarily support developer time for package extraction, testing, Shiny module development, documentation, and evaluation. The proposed allocation is:
 
-We expect that most of the budget will be allocated
-for labor costs. We do not cover indirect costs. The ISC grants cannot
-cover such things as travel, lodging, food, journal publication fees,
-or personal hardware. Cloud services may be covered if they are specific
-to the project and the project period. The ISC reserves the right to vet
-how funds are used for each project separately. If in doubt, please reach
-out to us.
--->
+- Software design and implementation: **US $5,000**
+- Retrieval, citation, and LLM provider interfaces: **US $2,500**
+- Shiny modules and MAMS reference implementation: **US $1,500**
+- Testing, documentation, and vignettes: **US $2,000**
+- Evaluation, community feedback, and release preparation: **US $1,000**
+
+No funds are requested for hardware or cloud software purchases. Any API-based LLM examples will be optional and configured by users with their own credentials. The primary reference workflow will support local models.

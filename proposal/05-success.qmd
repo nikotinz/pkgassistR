@@ -1,22 +1,28 @@
 # Success
-<!--
-Projects should have a definition of done that is measurable, and a
-thorough understanding going in of what the risks are to delivery
--->
 
 ## Definition of done
-<!--
-What does success look like?
--->
+The project will be considered complete when:
+
+- A public R package repository is available with documented functions for corpus ingestion, indexing, retrieval, prompting, and answer parsing.
+- Reusable Shiny modules are available for building package-specific assistants.
+- The framework supports local Ollama workflows and at least one optional API-based provider.
+- The `MAMS` reference assistant is rebuilt using the reusable framework.
+- Tests cover corpus extraction, retrieval, prompt construction, citation extraction, and low-evidence behaviour.
+- Documentation includes a vignette showing how a maintainer can build an assistant for another R package.
+- Documentation explains that assistant quality depends on the quality of package help pages, examples, vignettes, tutorials, websites, and other source materials.
+- An evaluation report summarises performance on a set of clinician-style questions and records known limitations.
 
 ## Measuring success
-<!--
-How will we know when success is achieved, what markers can we use
-along the way
--->
+Success will be measured by both technical and usability criteria.
+
+Technical measures include passing tests, reproducible corpus/index building, stable citation provenance, successful local model execution, and clear failure modes when models or indexes are unavailable.
+
+Usability measures include whether applied users can ask questions in their own language, whether answers identify relevant package functions and documentation, whether citations help users inspect evidence, and whether maintainers can adapt the framework to another package using the documented workflow.
+
+Documentation-quality measures will include whether the assistant exposes gaps in the available material, for example questions where retrieval is weak because the package lacks examples, vignettes, or terminology that matches applied users' questions.
+
+Community measures include feedback from package maintainers and applied users, issue tracker activity, and interest from related R communities such as R/Medicine and biostatistics package developers.
+
 
 ## Future work
-<!--
-How could this be extended / developed in the future by yourself
-and/or the community in general?
--->
+Future work could include support for larger documentation collections, hosted deployment patterns, additional LLM providers, integration with pkgdown sites, support for Bioconductor packages, richer evaluation tooling, and templates for package-specific teaching assistants. Longer term, this could become a general pattern for natural-language help based on package documentation and examples.

@@ -1,32 +1,15 @@
 # Signatories
-<!--
-This section provides the ISC with a view of the support received from
-the community for a proposal. Acceptance isn't predicated on
-popularity but community acceptance is important. Willingness to
-accept outside input is also a good marker for project delivery.
-
-An optional section would be for R-Core signatories where changes to R
-are proposed.
--->
 
 ## Project team
-<!--
-Who are the people responsible for actually delivering the project if
-the proposal gets accepted and are already signed up and rearing to
-go? Briefly describe all participants and the skills they will bring
-to the project.
--->
+**Dr Nikita Mozgunov**, Statistical Programmer, MRC Biostatistics Unit, University of Cambridge. Project lead. Maintainer/developer of statistical R packages used in biostatistics and clinical-trials research. Responsible for project design, implementation, package architecture, reference implementations, evaluation, and community engagement.
 
 ## Contributors
-<!--
-Who are the people who have actively helped with this proposal but
-won't necessarily be on the core project team later?
--->
+The main contributors will be co-authors and maintainers of the packages used as the initial test cases: `MAMS`, `survivalMPL`, and `onlineFDR`. These packages will provide the first practical background for developing and testing the framework.
+In summer 2026, we will also work with an undergraduate intern through the NIHR Undergraduate Internship Programme. We are currently reviewing candidates, so the intern cannot yet be named. The internship project will focus on scaffolding the system that will later be developed and generalised within `pkgassistR`.
+Colleagues in the MRC Biostatistics Unit with expertise in clinical trials, communication with clinical PIs, software development, and PPIE will be invited to provide feedback on whether the proposed interface is understandable and useful for applied users.
+Additional contributors will be invited from clinical trials, biostatistics, and statistical package maintainer communities.
 
 ## Consulted
-<!--
-Who has been given the opportunity to provide feedback on the
-proposal? This should include any R Consortium & ISC members who the
-proposal has been discussed with.
--->
+At this stage, the proposal has been developed from my own experience maintaining and developing statistical R packages for biostatistics, and from discussions within my research environment about package usability, clinical-trials methodology, and software implementation.
 
+I have not yet discussed this proposal directly with R Consortium ISC members. I would welcome feedback from the ISC before or during review.

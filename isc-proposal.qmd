@@ -1,10 +1,10 @@
 ---
-title: "Proposal Title"
+title: "pkgassistR: A Shiny/RAG framework for natural-language help for statistical R packages"
 author:
-  - name: Annie Easley
-    orcid: 5555-5555-5555-5555
+  - name: Nikita Mozgunov
+    orcid: 0000-0003-0941-718X
     affiliations:
-      - "Lewis Research Center, National Aeronautics and Space Administration"
+      - "MRC Biostatistics Unit, University of Cambridge"
 
 date: today
 date-format: iso
@@ -18,8 +18,7 @@ format:
 bibliography: references.bib
 ---
 
-_This template was last revised on 2026-03-24._
-
+pkgassistR will provide reusable R infrastructure for package maintainers to build Shiny-based, retrieval-augmented natural-language assistants over their package documentation, examples, and supporting materials. The framework will support local and API-based LLMs, answers with citations to retrieved package materials, visible retrieved evidence, low-evidence warnings, tests, and documentation. The first full implementation will use the `MAMS` package as the minimum milestone, with `survivalMPL` and `onlineFDR` used as additional motivating examples for developing a more general framework.
 
 {{< include proposal/00-exec-summary.qmd >}}
 
